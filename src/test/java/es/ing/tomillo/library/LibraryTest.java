@@ -45,7 +45,7 @@ public class LibraryTest {
 
     @Test
     void bookIsAvailableByDefault() {
-        assertTrue(book1.isAvailable(), "Un libro recién creado debe estar disponible");
+        assertTrue(book1.isDisponible, "Un libro recién creado debe estar disponible");
     }
 
     @Test
@@ -53,8 +53,8 @@ public class LibraryTest {
         book1.setTitle("Nuevo título");
         assertEquals("Nuevo título", book1.getTitle());
 
-        book1.setAvailable(false);
-        assertFalse(book1.isAvailable());
+        book1.setDisponible(false);
+        assertFalse(book1.isDisponible());
     }
 
     @Test
@@ -84,7 +84,7 @@ public class LibraryTest {
         user.borrowBook(book1);
 
         assertEquals(1, user.getBorrowedBooks().size());
-        assertFalse(book1.isAvailable());
+        assertFalse(book1.isDisponible());
     }
 
     @Test
@@ -93,7 +93,7 @@ public class LibraryTest {
         user.returnBook(book1);
 
         assertTrue(user.getBorrowedBooks().isEmpty());
-        assertTrue(book1.isAvailable());
+        assertTrue(book1.isDisponible());
     }
 
     @Test
@@ -129,7 +129,7 @@ public class LibraryTest {
     void libraryBorrowBookChangesState() {
         library.borrowBook(user, book1);
 
-        assertFalse(book1.isAvailable());
+        assertFalse(book1.isDisponible());
         assertTrue(user.getBorrowedBooks().contains(book1));
     }
 
@@ -138,10 +138,31 @@ public class LibraryTest {
         library.borrowBook(user, book1);
         library.returnBook(user, book1);
 
-        assertTrue(book1.isAvailable());
+        assertTrue(book1.isDisponible());
         assertTrue(user.getBorrowedBooks().isEmpty());
     }
+//----------------------------------
+// Ejercicio 4 - test propios
+//----------------------------------
+@Test
+void returnBookNotBorrowedByUser(){
+        user.returnBook(book2);
+        assertTrue(book2.isDisponible());
+}
+@Test
+void userCannotBorrowSameBookTwice() {
+    user.borrowBook(book2);
+    assertThrows(BookNotAvailableException.class, () -> user.borrowBook(book2));
 
+
+@Test
+    void getAvailableBooksWhenAllBorrowed() {
+        library.borrowBook(user, book1);
+        library.borrowBook(user, book2);
+        assertEquals(0, library.getAvailableBooks().size());
+    }
+
+}
     // -------------------------------------------------------------------------
     // Ejercicio 5 — búsqueda por título y autor
     // -------------------------------------------------------------------------

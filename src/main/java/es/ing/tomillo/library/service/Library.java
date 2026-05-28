@@ -37,10 +37,12 @@ public class Library {
     }
 
     public void addUser(User user) {
+
         users.add(user);
     }
 
     public void addBook(Book book) {
+        books.add(book);
         // TODO: Ejercicio 3 - añadir el libro a la lista 'books'
     }
 
@@ -64,11 +66,21 @@ public class Library {
 
     // TODO: Ejercicio 5 - recorrer 'books' y devolver el libro cuyo título coincida (ignora mayúsculas)
     public Book searchBookByTitle(String title) {
+        for (Book book : books) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                return book;
+            }
+        }
         return null;
     }
 
     // TODO: Ejercicio 5 - recorrer 'books' y devolver el libro cuyo autor coincida (ignora mayúsculas)
     public Book searchBookByAuthor(String author) {
+        for (Book book : books) {
+            if (book.getAuthor().equalsIgnoreCase(author)){
+                return book;
+            }
+        }
         return null;
     }
 
@@ -77,7 +89,7 @@ public class Library {
     public void listAvailableBooks() {
         System.out.println("Libros disponibles:");
         for (Book book : books) {
-            if (book.isAvailable()) {
+            if (book.isDisponible()) {
                 System.out.println(book);
             }
         }

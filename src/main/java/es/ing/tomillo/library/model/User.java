@@ -14,6 +14,7 @@ public class User {
     private String name;
     private int id;
     private final List<Book> borrowedBooks;
+    private final List<Book> reservations;
     private static final int MAX_BORROWED_BOOKS = 5;
 
     // Constructor con un maximo de 5 libros prestados
@@ -21,6 +22,7 @@ public class User {
         this.name = name;
         this.id = id;
         this.borrowedBooks = new ArrayList<>();
+        this.reservations = new ArrayList<>();
     }
 
     public String getName() {
@@ -46,25 +48,25 @@ public class User {
     public int getBookCount() {
         return borrowedBooks.size();
     }
-
+public List<Book> getReservations(){return reservations;}
     // TODO: Implementar método prestarLibro según el ejercicio 2
     // Debe añadir un libro al array de libros prestados
     public void borrowBook(Book book) {
-        if (!book.isAvailable()) {
+        if (!book.isDisponible) {
             throw new BookNotAvailableException("El libro '" + book.getTitle() + "' no está disponible.");
         }
         if (borrowedBooks.size() >= MAX_BORROWED_BOOKS) {
             throw new MaxBorrowedBooksException("No se pueden prestar más de " + MAX_BORROWED_BOOKS + " libros.");
         }
         borrowedBooks.add(book);
-        book.setAvailable(false);
+        book.setDisponible(false);
     }
 
     // TODO: Implementar método devolverLibro según el ejercicio 2
     // Debe eliminar un libro del array de libros prestados
     public void returnBook(Book book) {
         if (borrowedBooks.remove(book)) {
-            book.setAvailable(true);
+            book.setDisponible(true);
         } else {
             System.out.println("Este libro no estaba prestado a este usuario.");
         }
@@ -73,7 +75,7 @@ public class User {
     // TODO: Implementar método reservarLibro según el ejercicio 2
     // Debe permitir reservar libros que no están disponibles
     public void reserveBook(Book book) {
-        if (!book.isAvailable()) {
+        if (!book.isDisponible) {
             System.out.println("El libro ya está reservado.");
         } else {
             System.out.println("El libro está disponible para préstamo.");
